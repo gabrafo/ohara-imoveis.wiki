@@ -311,7 +311,151 @@ ApiContainer <--> DbContainer : "TCP/IP (Protocolo Postgres)\ndb:5432"
 @enduml
 ```
 
-![Diagrama de implantação](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Implanta%C3%A7%C3%A3o.svg)
+![Diagrama de Implantação](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Implanta%C3%A7%C3%A3o.svg)
+
+---
+
+### 1.5. Diagrama de Sequência
+
+🔸 1.5.1 Diagrama de Sequência - RF001
+
+Código-fonte do diagrama:
+```plantuml
+@startuml
+!theme materia
+
+' =================================================================
+' Diagrama de Sequência 1: RF001 - Cadastro de Usuário pelo Admin
+' =================================================================
+
+title Diagrama de Sequência - RF001: Admin Cria um Novo Usuário
+
+actor "Administrador" as Admin
+participant "<<Controller>>\nUsersController" as UsersController
+participant "<<Service>>\nUsersService" as UsersService
+participant "<<Repository>>\nUserRepository" as UserRepo
+database "Banco de Dados" as DB
+
+Admin -> UsersController : 1. POST /users com CreateUserDto
+activate UsersController
+
+UsersController -> UsersService : 2. create(dto)
+activate UsersService
+
+' O serviço agora é responsável por verificar duplicados
+UsersService -> UserRepo : 3. findOne({ where: { email } })
+activate UserRepo
+UserRepo -> DB : 4. SELECT * FROM users WHERE email = ...
+DB --> UserRepo : 5. Retorna nulo (e-mail não existe)
+deactivate DB
+deactivate UserRepo
+
+UsersService -> UserRepo : 6. findOne({ where: { phone } })
+activate UserRepo
+UserRepo -> DB : 7. SELECT * FROM users WHERE phone = ...
+DB --> UserRepo : 8. Retorna nulo (telefone não existe)
+deactivate DB
+deactivate UserRepo
+
+
+UsersService -> UserRepo : 9. create(dto)
+activate UserRepo
+UserRepo --> UsersService : 10. Retorna nova instância de User
+deactivate UserRepo
+
+UsersService -> UserRepo : 11. save(newUser)
+activate UserRepo
+UserRepo -> DB : 12. INSERT INTO users (...)
+DB --> UserRepo : 13. Retorna usuário criado com ID
+deactivate DB
+UserRepo --> UsersService : 14. Retorna User completo
+deactivate UserRepo
+
+UsersService --> UsersController : 15. Retorna User completo (sem a senha)
+deactivate UsersService
+
+note right of UsersController
+  O Controller remove os campos
+  sensíveis (password, tokenVersion)
+  antes de retornar a resposta.
+end note
+
+UsersController --> Admin : 16. Resposta 201 Created com os dados do usuário criado
+deactivate UsersController
+
+@enduml
+```
+
+![Diagrama de Sequência - RF001](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Sequ%C3%AAncia%20-%20RF001.svg)
+
+🔸 1.5.2 Diagrama de Sequência - RF005
+
+Código-fonte do diagrama:
+```plantuml
+@startuml
+!theme materia
+
+' =================================================================
+' Diagrama de Sequência 2: RF005 - Cliente Agenda uma Visita
+' =================================================================
+
+title Diagrama de Sequência - RF005: Agendar Visita
+
+actor "Cliente" as Customer
+participant "<<Controller>>\nVisitsController" as VisitsController
+participant "<<Service>>\nVisitsService" as VisitsService
+participant "<<Repository>>\nPropertiesRepository" as PropertiesRepo
+participant "<<Repository>>\nVisitsRepository" as VisitsRepo
+database "Banco de Dados" as DB
+
+Customer -> VisitsController : 1. POST /visits com AgendarVisitaDto\n(inclui propertyId, dateTime)
+activate VisitsController
+
+VisitsController -> VisitsService : 2. scheduleVisit(dto, user.userId)
+activate VisitsService
+
+' O serviço primeiro verifica se a propriedade existe e está disponível
+VisitsService -> PropertiesRepo : 3. findOneAvailable(dto.propertyId)
+activate PropertiesRepo
+PropertiesRepo -> DB : 4. SELECT * FROM properties WHERE id = ... AND status = 'Disponível'
+DB --> PropertiesRepo : 5. Retorna dados da Propriedade
+deactivate DB
+PropertiesRepo --> VisitsService : 6. Retorna a Propriedade
+deactivate PropertiesRepo
+
+' Em seguida, verifica se já não há uma visita no mesmo horário para aquele imóvel
+VisitsService -> VisitsRepo : 7. findByPropertyAndDateTime(dto.propertyId, dto.dateTime)
+activate VisitsRepo
+VisitsRepo -> DB : 8. SELECT * FROM visits WHERE propertyId = ... AND dateTime = ...
+DB --> VisitsRepo : 9. Retorna nulo (horário livre)
+deactivate DB
+VisitsRepo --> VisitsService : 10. Retorna nulo
+deactivate VisitsRepo
+
+' Com tudo validado, a visita é criada
+VisitsService -> VisitsRepo : 11. create({ propertyId, userId, dateTime })
+activate VisitsRepo
+VisitsRepo --> VisitsService : 12. Retorna nova instância de Visit
+deactivate VisitsRepo
+
+VisitsService -> VisitsRepo : 13. save(newVisit)
+activate VisitsRepo
+VisitsRepo -> DB : 14. INSERT INTO visits (...)
+DB --> VisitsRepo : 15. Retorna visita criada com ID
+deactivate DB
+VisitsRepo --> VisitsService : 16. Retorna Visit completa
+deactivate VisitsRepo
+
+VisitsService --> VisitsController : 17. Retorna Visit confirmada
+deactivate VisitsService
+
+VisitsController --> Customer : 18. Resposta 201 Created com os dados da visita
+deactivate VisitsController
+
+@enduml
+```
+
+![Diagrama de Sequência - RF005](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/DIagrama%20de%20Sequ%C3%AAncia%20-%20RF005.svg)
 
 ---
 
