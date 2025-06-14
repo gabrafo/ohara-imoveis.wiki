@@ -1,6 +1,6 @@
 Esta página reúne os principais diagramas UML e de design de arquitetura desenvolvidos para o projeto Ohara Imóveis, organizados por tipo. Cada diagrama está disponível como imagem anexa para consulta.
 
-## Diagramas
+## 📜 Diagramas
 
 ### Diagrama de Casos de Uso
 
