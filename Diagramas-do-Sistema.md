@@ -174,5 +174,67 @@ end note
 
 ---
 
+### 1.4 Diagrama de Implantação
+
+🔸 1.4.1 Diagrama de Implantação
+
+Código-fonte do diagrama:
+```plantuml
+@startuml
+
+title Diagrama de Implantação - Ambiente de Desenvolvimento Local
+
+node "Máquina do Desenvolvedor (localhost)" as DevMachine {
+  
+  node "Docker Engine" as Docker {
+    
+    artifact "API Backend (NestJS com Express)" as ApiContainer {
+      component "[Node.js Runtime]" as NodeRuntime {
+        component "[Servidor Express.js]" as ExpressServer {
+          component "[NestJS App]" as NestApp
+        }
+      }
+      note right
+        Escuta na porta 8000
+      end note
+    }
+
+    database "Container do Banco de Dados" as DbContainer {
+      component "[PostgreSQL]" as PostgresDB
+      note right
+        Escuta na porta 5432
+      end note
+    }
+  }
+
+  artifact "Navegador Web" as Browser
+  
+  component "Frontend (Vite Dev Server)" as ViteServer {
+    component "[React App]"
+    note left
+      Roda em 'npm run dev'
+      Escuta na porta 5173
+    end note
+  }
+}
+
+' --- Definição das Relações de Comunicação ---
+
+Browser -right-> ViteServer : "HTTP (Acessa o site)\nlocalhost:5173"
+
+' O JavaScript do navegador faz as chamadas à API
+Browser ..> ApiContainer : "HTTP (Chamadas à API via CORS)\nlocalhost:8000"
+
+' A API comunica com o banco de dados dentro da rede Docker
+ApiContainer <--> DbContainer : "TCP/IP (Protocolo Postgres)\ndb:5432"
+
+
+@enduml
+```
+
+![Diagrama de implantação](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Implanta%C3%A7%C3%A3o.svg)
+
+---
+
 ## 2. Localização dos Arquivos-Fonte
 Os arquivos fonte e/ou editáveis dos diagramas (ex.: .png, .svg, ou equivalentes) estão disponíveis no repositório, na pasta `/docs`. Ademais, lá também teremos os arquivos-fonte de possíveis documentações do diagrama, como [essa](https://github.com/gabrafo/ohara-imoveis/wiki/Documento-de-Requisitos:-Casos-de-Uso).
