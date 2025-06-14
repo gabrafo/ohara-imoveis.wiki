@@ -172,6 +172,85 @@ end note
 
 ![Diagrama de Pacotes (Backend)](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Pacotes%20(Backend).svg)
 
+🔸 1.3.2 Pacotes - Frontend
+
+Código-fonte do diagrama:
+```plantuml
+@startuml
+' Diagrama de Pacotes - Ohara Imóveis Frontend
+
+' Pacote de autenticação
+package "Auth" <<feature>> {
+  [LoginScreen]
+  [RegisterScreen]
+  [AuthService] as AuthAPI
+}
+
+' Pacote principal
+package "Home" <<feature>> {
+  [HomeScreen]
+  [HomeComponents]
+}
+
+' Pacote de imóveis (planejado)
+package "Properties" <<feature>> {
+  [PropertyManagementScreen]
+  [PropertyDetailsScreen]
+  [PropertySearchScreen]
+  [PropertyService] as PropertyAPI
+}
+
+' Pacote de visitas (planejado)
+package "Visits" <<feature>> {
+  [VisitManagementScreen]
+  [VisitService] as VisitAPI
+}
+
+' Pacote de clientes (planejado)
+package "Clients" <<feature>> {
+  [ClientManagementScreen]
+  [ClientService] as ClientAPI
+}
+
+' Pacote comum (componentes, serviços, utilitários)
+package "Common" <<shared>> {
+  [Components]
+  [Utils]
+  [Types]
+  [Assets]
+}
+
+' Pacote de API
+package "API" <<shared>> {
+  [HttpClient]
+  [ApiConfig]
+  [Interceptors]
+}
+
+' Dependências entre pacotes
+Auth ..> API : <<usa>>
+Home ..> Common : <<usa>>
+Properties ..> Common : <<usa>>
+Properties ..> API : <<usa>>
+Visits ..> Common : <<usa>>
+Visits ..> API : <<usa>>
+Clients ..> Common : <<usa>>
+Clients ..> API : <<usa>>
+
+' Observação sobre estrutura
+note as note
+  Estrutura atual do projeto:
+  - Implementando: Auth e Home
+  - Planejado: Properties, Visits e Clients
+  - Usando React + TypeScript + Vite
+  - Services são responsáveis pela comunicação com a API
+end note
+
+@enduml
+```
+
+![Diagrama de Pacotes (Frontend)](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Pacotes%20(Frontend).svg)
+
 ---
 
 ### 1.4 Diagrama de Implantação
