@@ -231,3 +231,6 @@ O diagrama abaixo, gerado com PlantUML, ilustra as funcionalidades do sistema, o
 2. O sistema exibe a lista de solicitações, e o Administrador seleciona uma que esteja pendente.  
 3. O Administrador escolhe a opção "Aprovar" ou "Reprovar".  
 4. O sistema atualiza o status do registro da visita.  
+
+## 5. Localização dos Arquivos-Fonte
+O arquivo fonte do diagrama (Diagrama de Caso de Uso.svg) e também uma cópia do texto que você acabou de ler estão disponíveis no repositório, na pasta `/docs`.
