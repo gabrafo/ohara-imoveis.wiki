@@ -169,3 +169,6 @@ end note
 ```
 
 ![Diagrama de Pacotes (Backend)](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Pacotes%20(Backend).svg)
+
+## 📁 Localização dos Arquivos-Fonte
+Os arquivos fonte e/ou editáveis dos diagramas (ex.: .png, .svg, ou equivalentes) estão disponíveis no repositório, na pasta `/docs`. Ademais, lá também teremos os arquivos-fonte de possíveis documentações do diagrama, como [essa](https://github.com/gabrafo/ohara-imoveis/wiki/Documento-de-Requisitos:-Casos-de-Uso).
