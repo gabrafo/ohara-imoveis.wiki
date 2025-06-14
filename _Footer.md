@@ -1,1 +1,1 @@
-Desenvolvido por: @gabrafo e @gherardijoao.
+Sistema desenvolvido por: @gabrafo e @gherardijoao!
