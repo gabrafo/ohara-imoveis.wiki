@@ -1,1 +1,0 @@
-Bem-vindo à área de documentação do Sistema Ohara Imóveis! Aqui destrincharemos a maior parte dos módulos do sistema, e comentaremos sobre sua arquitetura geral.
