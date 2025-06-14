@@ -2,7 +2,7 @@ Esta página reúne os principais diagramas UML e de design de arquitetura desen
 
 ## 1. Diagramas
 
-### 1.1 Diagrama de Casos de Uso
+### 1.1. Diagrama de Casos de Uso
 
 🔸 1.1.1 Caso de Uso
 
@@ -86,7 +86,7 @@ Administrador --> (ManageAllVisits)
 
 ---
 
-### 1.2 Diagrama de Classes
+### 1.2. Diagrama de Classes
 
 🔸 1.2.1 Diagrama de Classes
 
@@ -94,7 +94,7 @@ Administrador --> (ManageAllVisits)
 
 ---
 
-### 1.3 Diagramas de Pacotes
+### 1.3. Diagramas de Pacotes
 
 🔸 1.3.1 Pacotes - Backend
 
@@ -253,7 +253,7 @@ end note
 
 ---
 
-### 1.4 Diagrama de Implantação
+### 1.4. Diagrama de Implantação
 
 🔸 1.4.1 Diagrama de Implantação
 
