@@ -1,6 +1,8 @@
 Esta página reúne os principais diagramas UML e de design de arquitetura desenvolvidos para o projeto Ohara Imóveis, organizados por tipo. Cada diagrama está disponível como imagem anexa para consulta.
 
-1. Diagramas de Casos de Uso
+## Diagramas
+
+### Diagrama de Casos de Uso
 
 🔸 Caso de Uso
 
@@ -84,7 +86,7 @@ Administrador --> (ManageAllVisits)
 
 ---
 
-2. Diagrama de Classes
+### Diagrama de Classes
 
 🔸 Diagrama de Classes
 
@@ -92,7 +94,7 @@ Administrador --> (ManageAllVisits)
 
 ---
 
-3. Diagramas de Pacotes
+### Diagramas de Pacotes
 
 🔸 Pacotes - Backend
 
@@ -169,6 +171,8 @@ end note
 ```
 
 ![Diagrama de Pacotes (Backend)](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Pacotes%20(Backend).svg)
+
+---
 
 ## 📁 Localização dos Arquivos-Fonte
 Os arquivos fonte e/ou editáveis dos diagramas (ex.: .png, .svg, ou equivalentes) estão disponíveis no repositório, na pasta `/docs`. Ademais, lá também teremos os arquivos-fonte de possíveis documentações do diagrama, como [essa](https://github.com/gabrafo/ohara-imoveis/wiki/Documento-de-Requisitos:-Casos-de-Uso).
