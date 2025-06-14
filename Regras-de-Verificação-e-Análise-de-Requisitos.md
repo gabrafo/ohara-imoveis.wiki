@@ -55,4 +55,4 @@ Todo requisito especificado deve ser passível de verificação ou teste de form
 Os requisitos especificados serão submetidos a um processo de análise e revisão para garantir que atendem a estas regras e outras características de qualidade (como completude, consistência, rastreabilidade). Esta análise buscará identificar e corrigir omissões, inconsistências e ambiguidades antes do início do desenvolvimento.
 
 ## 4. Localização dos Arquivos-fonte
-Uma cópia do texto que você acabou de ler está disponível no repositório, na pasta /padroes-adotados.
+Uma cópia do texto que você acabou de ler está disponível no repositório, na pasta `/padroes-adotados`.
