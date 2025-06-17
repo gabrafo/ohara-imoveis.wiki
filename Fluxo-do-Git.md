@@ -41,7 +41,7 @@ git commit \-m "feat: Adiciona botão de login com Google na tela inicial"
 
 \# ... continue trabalhando e fazendo commits ...
 
-#### 1.1.4. Envie sua Branch para o Repositório Remoto
+### 1.1.4. Envie sua Branch para o Repositório Remoto
 
 Quando tiver finalizado a funcionalidade (ou quiser salvar seu progresso no servidor), envie a sua branch para o repositório remoto (ex: GitHub, GitLab, Bitbucket).  
 \# Na primeira vez, use o \-u para criar a referência remota  
@@ -49,7 +49,7 @@ git push \-u origin feat/login-com-google
 
 Depois do primeiro push, você pode usar apenas git push.
 
-#### 1.1.5. Abra um Pull Request (PR) ou Merge Request (MR)
+### 1.1.5. Abra um Pull Request (PR) ou Merge Request (MR)
 
 Com a branch no servidor, acesse a interface do seu serviço de Git (GitHub, GitLab, etc.) e abra um **Pull Request**.
 
@@ -58,12 +58,12 @@ Com a branch no servidor, acesse a interface do seu serviço de Git (GitHub, Git
 
 No Pull Request, descreva as alterações que você fez. É aqui que os testes automatizados (CI/CD) irão rodar e onde sua equipe pode revisar o código, sugerir melhorias e aprovar a integração.
 
-#### 1.1.6. Integre (Merge) o Pull Request
+### 1.1.6. Integre (Merge) o Pull Request
 
 Após a aprovação (e com os testes passando), o Pull Request pode ser "merged". Isso significa que todo o código da sua feat/login-com-google será integrado à branch develop.  
 Normalmente, isso é feito clicando no botão "Merge" na interface do GitHub/GitLab.
 
-#### 1.1.7. Limpeza (Opcional, mas Recomendado)
+### 1.1.7. Limpeza (Opcional, mas Recomendado)
 
 Após o merge, a feature branch já cumpriu seu propósito. Você pode deletá-la para manter o repositório limpo.  
 \# Volte para a branch develop  
