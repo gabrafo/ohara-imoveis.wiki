@@ -75,4 +75,4 @@ git branch \-d feat/login-com-google
 A branch remota geralmente pode ser deletada através de um botão na própria interface do Pull Request que foi merged.
 
 ## 2. Localização dos Arquivos-fonte
-Uma cópia do texto que você acabou de ler está disponível no repositório, na pasta `/prototipos`.
+Uma cópia do texto que você acabou de ler está disponível no repositório, na pasta `/padroes-adotados`.
