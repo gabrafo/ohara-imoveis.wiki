@@ -260,58 +260,44 @@ end note
 Código-fonte do diagrama:
 ```plantuml
 @startuml
+!theme materia
 
-title Diagrama de Implantação - Ambiente de Desenvolvimento Local
+title Diagrama de Implantação - Projeto Ohara Imóveis
 
-node "Máquina do Desenvolvedor (localhost)" as DevMachine {
-  
-  node "Docker Engine" as Docker {
-    
-    artifact "API Backend (NestJS com Express)" as ApiContainer {
-      component "[Node.js Runtime]" as NodeRuntime {
-        component "[Servidor Express.js]" as ExpressServer {
-          component "[NestJS App]" as NestApp
-        }
-      }
-      note right
-        Escuta na porta 8000
-      end note
-    }
-
-    database "Container do Banco de Dados" as DbContainer {
-      component "[PostgreSQL]" as PostgresDB
-      note right
-        Escuta na porta 5432
-      end note
-    }
-  }
-
-  artifact "Navegador Web" as Browser
-  
-  component "Frontend (Vite Dev Server)" as ViteServer {
-    component "[React App]"
-    note left
-      Roda em 'npm run dev'
-      Escuta na porta 5173
-    end note
-  }
+node "Dispositivo do Cliente" as client_device {
+  artifact "Navegador Web\n(Ex: Chrome v126+, Firefox v127+)" as browser
 }
 
-' --- Definição das Relações de Comunicação ---
+cloud "Provedor de Nuvem (Ex: AWS, GCP, Azure)" {
+    node "Node 1: Servidor Frontend" as frontend_node {
+        node "Container Docker (web)" as frontend_container {
+            artifact "Aplicação ReactJS (v19.1.0)" as frontend_app
+            collections "Build Tool: Vite (v6.3.5)" as vite
+        }
+    }
 
-Browser -right-> ViteServer : "HTTP (Acessa o site)\nlocalhost:5173"
+    node "Node 2: Servidor Backend" as backend_node {
+        node "Container Docker (api)" as backend_container {
+            artifact "API NestJS (v11.1.3)\nServidor: Express.js" as backend_app
+        }
+    }
 
-' O JavaScript do navegador faz as chamadas à API
-Browser ..> ApiContainer : "HTTP (Chamadas à API via CORS)\nlocalhost:8000"
+    node "Node 3: Servidor de Banco de Dados" as db_node {
+        node "Container Docker (db)" as db_container {
+            database "PostgreSQL (v15)" as db
+        }
+    }
+}
 
-' A API comunica com o banco de dados dentro da rede Docker
-ApiContainer <--> DbContainer : "TCP/IP (Protocolo Postgres)\ndb:5432"
-
+' Relacionamentos e Fluxo de Comunicação
+browser ..> frontend_container : <<HTTPS>>\nRequisição de páginas web
+frontend_container ..> backend_container : <<HTTPS>>\nChamadas para a API REST
+backend_container ..> db_container : <<TCP/IP>>\nQueries SQL
 
 @enduml
 ```
 
-![Diagrama de Implantação](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Implanta%C3%A7%C3%A3o.svg)
+![Diagrama de Implantação](https://github.com/gabrafo/ohara-imoveis/blob/main/docs/Diagrama%20de%20Implanta%C3%A7%C3%A3o.png)
 
 ---
 
